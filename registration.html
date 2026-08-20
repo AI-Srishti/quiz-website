@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration | B.Tech Quiz Portal</title>
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+
+<body>
+
+
+<div class="registration-wrapper">
+
+
+    <div class="registration-card">
+
+
+        <!-- HEADER -->
+
+        <div class="registration-header">
+
+            <div class="registration-icon">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+            </div>
+
+            <h1>
+                Create Your Account
+            </h1>
+
+            <p>
+                Join the B.Tech Quiz Portal
+            </p>
+
+        </div>
+
+
+        <!-- TABS -->
+
+        <ul
+            class="nav nav-pills registration-tabs"
+            id="registrationTabs"
+            role="tablist">
+
+
+            <!-- FACULTY -->
+
+            <li class="nav-item" role="presentation">
+
+                <button
+                    class="nav-link active"
+                    id="faculty-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#faculty"
+                    type="button">
+
+                    <i class="bi bi-person-workspace"></i>
+
+                    Faculty Registration
+
+                </button>
+
+            </li>
+
+
+            <!-- STUDENT -->
+
+            <li class="nav-item" role="presentation">
+
+                <button
+                    class="nav-link"
+                    id="student-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#student"
+                    type="button">
+
+                    <i class="bi bi-mortarboard"></i>
+
+                    Student Registration
+
+                </button>
+
+            </li>
+
+        </ul>
+
+
+
+        <!-- TAB CONTENT -->
+
+        <div class="tab-content">
+
+
+            <!-- =====================================
+                 FACULTY REGISTRATION
+            ====================================== -->
+
+            <div
+                class="tab-pane fade show active"
+                id="faculty">
+
+
+                <form id="facultyForm">
+
+
+                    <div class="row g-4">
+
+
+                        <!-- Full Name -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Enter faculty name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Employee ID -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Faculty / Employee ID
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-person-badge"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Enter employee ID"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="faculty@example.com"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Mobile -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Mobile Number
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-phone"></i>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    placeholder="Enter mobile number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Department -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Department
+                            </label>
+
+                            <select
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Department
+                                </option>
+
+                                <option>
+                                    Computer Science & Engineering
+                                </option>
+
+                                <option>
+                                    Information Technology
+                                </option>
+
+                                <option>
+                                    Electronics & Communication
+                                </option>
+
+                                <option>
+                                    Electrical Engineering
+                                </option>
+
+                                <option>
+                                    Mechanical Engineering
+                                </option>
+
+                                <option>
+                                    Civil Engineering
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Designation -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Designation
+                            </label>
+
+                            <select
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Designation
+                                </option>
+
+                                <option>
+                                    Assistant Professor
+                                </option>
+
+                                <option>
+                                    Associate Professor
+                                </option>
+
+                                <option>
+                                    Professor
+                                </option>
+
+                                <option>
+                                    HOD
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Password
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-lock"></i>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    placeholder="Create password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Confirm Password -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Confirm Password
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    placeholder="Confirm password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Terms -->
+
+                    <div class="terms-check">
+
+                        <input
+                            type="checkbox"
+                            required>
+
+                        <span>
+                            I agree to the
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="register-btn">
+
+                        <i class="bi bi-person-check"></i>
+
+                        Register as Faculty
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 STUDENT REGISTRATION
+            ====================================== -->
+
+            <div
+                class="tab-pane fade"
+                id="student">
+
+
+                <form id="studentForm">
+
+
+                    <div class="row g-4">
+
+
+                        <!-- Student Name -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Enter student name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Roll Number -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Roll Number
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-card-text"></i>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Enter roll number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="student@example.com"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Mobile -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Mobile Number
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-phone"></i>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    placeholder="Enter mobile number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Course -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                B.Tech Course
+                            </label>
+
+                            <select
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Course
+                                </option>
+
+                                <option>
+                                    Computer Science & Engineering
+                                </option>
+
+                                <option>
+                                    Information Technology
+                                </option>
+
+                                <option>
+                                    Electronics & Communication
+                                </option>
+
+                                <option>
+                                    Electrical Engineering
+                                </option>
+
+                                <option>
+                                    Mechanical Engineering
+                                </option>
+
+                                <option>
+                                    Civil Engineering
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Semester -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Semester
+                            </label>
+
+                            <select
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Semester
+                                </option>
+
+                                <option>
+                                    1st Semester
+                                </option>
+
+                                <option>
+                                    2nd Semester
+                                </option>
+
+                                <option>
+                                    3rd Semester
+                                </option>
+
+                                <option>
+                                    4th Semester
+                                </option>
+
+                                <option>
+                                    5th Semester
+                                </option>
+
+                                <option>
+                                    6th Semester
+                                </option>
+
+                                <option>
+                                    7th Semester
+                                </option>
+
+                                <option>
+                                    8th Semester
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Password
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-lock"></i>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    placeholder="Create password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Confirm Password -->
+
+                        <div class="col-md-6">
+
+                            <label>
+                                Confirm Password
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    placeholder="Confirm password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms-check">
+
+                        <input
+                            type="checkbox"
+                            required>
+
+                        <span>
+
+                            I agree to the
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="register-btn">
+
+                        <i class="bi bi-person-plus"></i>
+
+                        Register as Student
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+            OR
+            <a href="index.html">
+                Back to website
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+
+    document
+        .getElementById("facultyForm")
+        .addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            alert(
+                "Faculty registration submitted successfully!"
+            );
+
+        });
+
+
+    document
+        .getElementById("studentForm")
+        .addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            alert(
+                "Student registration submitted successfully!"
+            );
+
+        });
+
+</script>
+
+</body>
+
+</html>

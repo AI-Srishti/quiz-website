@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Quiz Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="student-dashboard.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="dashboard-wrapper">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <div>
+                <h5>Quiz<span>Academy</span></h5>
+                <small>Student Portal</small>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="sidebar-link active">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#" class="sidebar-link">
+
+                <i class="bi bi-journal-text"></i>
+
+                <span>My Quizzes</span>
+
+            </a>
+
+
+            <a href="#" class="sidebar-link">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                <span>My Results</span>
+
+            </a>
+
+
+            <a href="#" class="sidebar-link">
+
+                <i class="bi bi-trophy-fill"></i>
+
+                <span>Leaderboard</span>
+
+            </a>
+
+
+            <a href="#" class="sidebar-link">
+
+                <i class="bi bi-bookmark-star-fill"></i>
+
+                <span>Saved Questions</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="sidebar-link">
+
+                <i class="bi bi-gear-fill"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+
+            <a href="../index.html" class="sidebar-link logout">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+    <main class="main-content">
+
+
+<!-- =====================================================
+     TOP NAVBAR
+===================================================== -->
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                onclick="toggleSidebar()">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <div class="topbar-title">
+
+                <h4>Student Dashboard</h4>
+
+                <p>
+                    Test your knowledge and improve your skills.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+
+                    <i class="bi bi-bell-fill"></i>
+
+                    <span></span>
+
+                </button>
+
+
+                <div class="student-profile">
+
+                    <img
+                        src="https://i.pravatar.cc/100?img=12"
+                        alt="Student">
+
+                    <div>
+
+                        <strong>Rahul Sharma</strong>
+
+                        <small>B.Tech CSE</small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+<!-- =====================================================
+     DASHBOARD CONTENT
+===================================================== -->
+
+        <section class="dashboard-content">
+
+
+<!-- =====================================================
+     WELCOME BANNER
+===================================================== -->
+
+            <div class="welcome-banner">
+
+                <div class="welcome-text">
+
+                    <span class="welcome-label">
+                        👋 Welcome Back!
+                    </span>
+
+                    <h1>
+                        Ready to test your
+                        <span>knowledge?</span>
+                    </h1>
+
+                    <p>
+                        Select your semester and subject
+                        to start an exciting quiz.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-icon">
+
+                    <i class="bi bi-lightbulb-fill"></i>
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+            <div class="row g-4 mt-1">
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+
+                            <i class="bi bi-journal-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Quizzes Taken</span>
+
+                            <h3>24</h3>
+
+                            <small>
+                                <i class="bi bi-arrow-up"></i>
+                                12% this month
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Average Score</span>
+
+                            <h3>82%</h3>
+
+                            <small>
+                                <i class="bi bi-arrow-up"></i>
+                                5% improvement
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+
+                            <i class="bi bi-clock-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Time Spent</span>
+
+                            <h3>18h</h3>
+
+                            <small>
+                                This semester
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+
+                            <i class="bi bi-trophy-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Best Score</span>
+
+                            <h3>96%</h3>
+
+                            <small>
+                                Data Structures
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     QUIZ SELECTION
+===================================================== -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Start a New Quiz
+                    </h2>
+
+                    <p>
+                        Choose your semester and subject
+                    </p>
+
+                </div>
+
+                <span class="step-indicator">
+                    Step <strong id="currentStep">1</strong> of 3
+                </span>
+
+            </div>
+
+
+<!-- =====================================================
+     STEP 1 SEMESTER
+===================================================== -->
+
+            <div class="selection-card" id="semesterSection">
+
+                <div class="selection-header">
+
+                    <div class="selection-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Select Semester
+                        </h4>
+
+                        <p>
+                            Choose your current semester
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="semester-grid">
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(1,this)">
+
+                        <span>01</span>
+
+                        <strong>Semester 1</strong>
+
+                        <small>Foundation</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(2,this)">
+
+                        <span>02</span>
+
+                        <strong>Semester 2</strong>
+
+                        <small>Foundation</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(3,this)">
+
+                        <span>03</span>
+
+                        <strong>Semester 3</strong>
+
+                        <small>Core Subjects</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(4,this)">
+
+                        <span>04</span>
+
+                        <strong>Semester 4</strong>
+
+                        <small>Core Subjects</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(5,this)">
+
+                        <span>05</span>
+
+                        <strong>Semester 5</strong>
+
+                        <small>Advanced</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(6,this)">
+
+                        <span>06</span>
+
+                        <strong>Semester 6</strong>
+
+                        <small>Advanced</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(7,this)">
+
+                        <span>07</span>
+
+                        <strong>Semester 7</strong>
+
+                        <small>Specialization</small>
+
+                    </button>
+
+
+                    <button
+                        class="semester-btn"
+                        onclick="selectSemester(8,this)">
+
+                        <span>08</span>
+
+                        <strong>Semester 8</strong>
+
+                        <small>Final Semester</small>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     STEP 2 SUBJECT
+===================================================== -->
+
+            <div
+                class="selection-card hidden-section"
+                id="subjectSection">
+
+                <div class="selection-header">
+
+                    <div class="selection-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Select Subject
+                        </h4>
+
+                        <p id="semesterText">
+                            Select a subject
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="subject-grid"
+                    id="subjectGrid">
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     STEP 3 QUIZ PAPERS
+===================================================== -->
+
+            <div
+                class="selection-card hidden-section"
+                id="quizSection">
+
+                <div class="selection-header">
+
+                    <div class="selection-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Available Quiz Papers
+                        </h4>
+
+                        <p id="subjectText">
+                            Choose a quiz paper
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="quiz-grid"
+                    id="quizGrid">
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     QUIZ QUESTION PAPER
+===================================================== -->
+
+            <div
+                class="question-section hidden-section"
+                id="questionSection">
+
+
+                <div class="quiz-topbar">
+
+                    <div>
+
+                        <span class="quiz-label">
+                            LIVE QUIZ
+                        </span>
+
+                        <h3 id="quizTitle">
+                            Data Structures Quiz
+                        </h3>
+
+                    </div>
+
+
+                    <div class="timer">
+
+                        <i class="bi bi-stopwatch-fill"></i>
+
+                        <span id="timer">
+                            15:00
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-info">
+
+                        <span>
+                            Question
+                            <strong id="questionNumber">
+                                1
+                            </strong>
+                            of
+                            <strong id="totalQuestions">
+                                5
+                            </strong>
+                        </span>
+
+                        <span id="progressPercent">
+                            20%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            id="quizProgress"
+                            style="width:20%">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="question-card"
+                    id="questionCard">
+
+                </div>
+
+
+
+                <div class="question-navigation">
+
+                    <button
+                        class="btn-prev"
+                        id="prevBtn"
+                        onclick="previousQuestion()">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Previous
+
+                    </button>
+
+
+                    <button
+                        class="btn-next"
+                        id="nextBtn"
+                        onclick="nextQuestion()">
+
+                        Next
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+            <div
+                class="result-section hidden-section"
+                id="resultSection">
+
+                <div class="result-card">
+
+                    <div class="result-icon">
+
+                        <i class="bi bi-trophy-fill"></i>
+
+                    </div>
+
+                    <span>QUIZ COMPLETED</span>
+
+                    <h2>
+                        Excellent Work! 🎉
+                    </h2>
+
+                    <p>
+                        You have successfully completed
+                        the quiz.
+                    </p>
+
+
+                    <div class="score-circle">
+
+                        <div>
+
+                            <strong id="finalScore">
+                                80%
+                            </strong>
+
+                            <small>
+                                Score
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-stats">
+
+                        <div>
+
+                            <strong id="correctAnswers">
+                                4
+                            </strong>
+
+                            <span>Correct</span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong id="wrongAnswers">
+                                1
+                            </strong>
+
+                            <span>Wrong</span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong id="totalTime">
+                                12:34
+                            </strong>
+
+                            <span>Time</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="restart-btn"
+                        onclick="restartQuiz()">
+
+                        <i class="bi bi-arrow-repeat"></i>
+
+                        Try Another Quiz
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- Custom JS -->
+
+<script src="student-dashboard.js"></script>
+
+</body>
+
+</html>

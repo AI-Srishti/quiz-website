@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Quiz Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin-dashboard.css">
+
+</head>
+
+<body>
+
+
+    <!-- =====================================================
+     MOBILE TOP BAR
+===================================================== -->
+
+    <div class="mobile-topbar">
+
+        <button class="btn menu-btn" id="menuBtn">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+        <div class="mobile-logo">
+
+            <i class="bi bi-mortarboard-fill"></i>
+
+            Admin Dashboard
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+
+                <i class="bi bi-mortarboard-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Admin</h4>
+
+                <span>Assistant Professor</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="#dashboard" class="menu-link active">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="#createQuiz" class="menu-link">
+
+                <i class="bi bi-plus-circle-fill"></i>
+
+                Create Quiz
+
+            </a>
+
+
+            <a href="#quizPapers" class="menu-link">
+
+                <i class="bi bi-file-earmark-text-fill"></i>
+
+                Quiz Papers
+
+            </a>
+
+
+            <a href="#questions" class="menu-link">
+
+                <i class="bi bi-question-circle-fill"></i>
+
+                Question Bank
+
+            </a>
+
+
+            <a href="#students" class="menu-link">
+
+                <i class="bi bi-people-fill"></i>
+
+                Students
+
+            </a>
+
+
+            <p class="menu-title mt-4">
+                MANAGEMENT
+            </p>
+
+
+            <a href="#results" class="menu-link">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Results
+
+            </a>
+
+
+            <a href="#settings" class="menu-link">
+
+                <i class="bi bi-gear-fill"></i>
+
+                Settings
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="faculty-profile">
+
+                <div class="faculty-avatar">
+                    SM
+                </div>
+
+                <div>
+
+                    <strong>Er. Srishti Mishra</strong>
+
+                    <small>
+                        Assistant Professor
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button class="logout-btn">
+                <a href="../index.html"><i class="bi bi-box-arrow-right"></i>
+                </a>
+
+            </button>
+
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <span class="welcome-text">
+                    Welcome back 👋
+                </span>
+
+                <h1>
+                    Faculty Dashboard
+                </h1>
+
+                <p>
+                    Create and manage your B.Tech quizzes.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+
+                    <i class="bi bi-bell"></i>
+
+                    <span></span>
+
+                </button>
+
+
+                <button class="btn create-btn" onclick="scrollToCreateQuiz()">
+
+                    <i class="bi bi-plus-lg"></i>
+
+                    Create Quiz
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+        <section class="statistics" id="dashboard">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="bi bi-file-earmark-text-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Total Quizzes</span>
+
+                    <h2 id="totalQuizzes">
+                        12
+                    </h2>
+
+                    <small class="positive">
+
+                        <i class="bi bi-arrow-up"></i>
+
+                        12% this month
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="bi bi-question-circle-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Total Questions</span>
+
+                    <h2 id="totalQuestions">
+                        248
+                    </h2>
+
+                    <small class="positive">
+
+                        <i class="bi bi-arrow-up"></i>
+
+                        18 new questions
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="bi bi-people-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Students</span>
+
+                    <h2>
+                        486
+                    </h2>
+
+                    <small class="positive">
+
+                        <i class="bi bi-arrow-up"></i>
+
+                        8.5% growth
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+
+                    <i class="bi bi-bar-chart-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Attempts</span>
+
+                    <h2>
+                        1,248
+                    </h2>
+
+                    <small class="positive">
+
+                        <i class="bi bi-arrow-up"></i>
+
+                        14.2% this month
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+         CREATE QUIZ
+    ================================================== -->
+
+        <section class="dashboard-card" id="createQuiz">
+
+            <div class="card-header-custom">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Create New Quiz
+
+                    </h3>
+
+                    <p>
+                        Select semester and subject before adding questions.
+                    </p>
+
+                </div>
+
+                <span class="status-badge draft">
+                    Draft
+                </span>
+
+            </div>
+
+
+            <div class="quiz-details">
+
+
+                <!-- SEMESTER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <select class="form-select" id="semester">
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        <option value="1">
+                            1st Semester
+                        </option>
+
+                        <option value="2">
+                            2nd Semester
+                        </option>
+
+                        <option value="3">
+                            3rd Semester
+                        </option>
+
+                        <option value="4">
+                            4th Semester
+                        </option>
+
+                        <option value="5">
+                            5th Semester
+                        </option>
+
+                        <option value="6">
+                            6th Semester
+                        </option>
+
+                        <option value="7">
+                            7th Semester
+                        </option>
+
+                        <option value="8">
+                            8th Semester
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Subject
+                    </label>
+
+                    <select class="form-select" id="subject">
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        <option>
+                            Data Structures
+                        </option>
+
+                        <option>
+                            Database Management System
+                        </option>
+
+                        <option>
+                            Operating System
+                        </option>
+
+                        <option>
+                            Computer Networks
+                        </option>
+
+                        <option>
+                            Artificial Intelligence
+                        </option>
+
+                        <option>
+                            Machine Learning
+                        </option>
+
+                        <option>
+                            Web Technology
+                        </option>
+
+                        <option>
+                            Software Engineering
+                        </option>
+
+                        <option>
+                            Computer Architecture
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUIZ NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Quiz Paper Name
+                    </label>
+
+                    <input type="text" class="form-control" id="quizName" placeholder="Example: Unit Test - 1">
+
+                </div>
+
+
+                <!-- TIME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Duration
+                    </label>
+
+                    <select class="form-select" id="duration">
+
+                        <option>
+                            10 Minutes
+                        </option>
+
+                        <option selected>
+                            20 Minutes
+                        </option>
+
+                        <option>
+                            30 Minutes
+                        </option>
+
+                        <option>
+                            45 Minutes
+                        </option>
+
+                        <option>
+                            60 Minutes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- QUIZ SETTINGS -->
+
+            <div class="quiz-settings">
+
+                <div class="setting-item">
+
+                    <i class="bi bi-shuffle"></i>
+
+                    <div>
+
+                        <strong>
+                            Random Questions
+                        </strong>
+
+                        <small>
+                            Randomize question order
+                        </small>
+
+                    </div>
+
+                    <div class="form-check form-switch">
+
+                        <input class="form-check-input" type="checkbox">
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <i class="bi bi-eye-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Show Result
+                        </strong>
+
+                        <small>
+                            Show result after submission
+                        </small>
+
+                    </div>
+
+                    <div class="form-check form-switch">
+
+                        <input class="form-check-input" type="checkbox" checked>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <i class="bi bi-clock-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Auto Submit
+                        </strong>
+
+                        <small>
+                            Submit automatically after time
+                        </small>
+
+                    </div>
+
+                    <div class="form-check form-switch">
+
+                        <input class="form-check-input" type="checkbox" checked>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+         QUESTION BUILDER
+    ================================================== -->
+
+        <section class="dashboard-card" id="questions">
+
+
+            <div class="card-header-custom">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-question-square-fill"></i>
+
+                        Question Builder
+
+                    </h3>
+
+                    <p>
+                        Add different types of questions to your quiz.
+                    </p>
+
+                </div>
+
+                <span class="question-counter">
+
+                    Questions:
+                    <strong id="questionCount">
+                        0
+                    </strong>
+
+                </span>
+
+            </div>
+
+
+            <!-- QUESTION TYPE -->
+
+            <div class="question-type-selector">
+
+                <button class="question-type active" data-type="mcq">
+
+                    <i class="bi bi-ui-radios"></i>
+
+                    <span>MCQ</span>
+
+                </button>
+
+
+                <button class="question-type" data-type="multiple">
+
+                    <i class="bi bi-check2-square"></i>
+
+                    <span>Multiple Answer</span>
+
+                </button>
+
+
+                <button class="question-type" data-type="blank">
+
+                    <i class="bi bi-input-cursor-text"></i>
+
+                    <span>Fill in Blank</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- QUESTION FORM -->
+
+            <div id="questionForm" class="question-form">
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Question
+                    </label>
+
+                    <textarea id="questionText" class="form-control" rows="3"
+                        placeholder="Enter your question here..."></textarea>
+
+                </div>
+
+
+                <!-- MCQ OPTIONS -->
+
+                <div id="mcqOptions" class="options-area">
+
+                    <label class="form-label">
+
+                        Options
+
+                        <span class="text-muted">
+                            (Select one correct answer)
+                        </span>
+
+                    </label>
+
+
+                    <div class="option-row">
+
+                        <input type="radio" name="correctAnswer" value="A">
+
+                        <span class="option-label">
+                            A
+                        </span>
+
+                        <input type="text" class="form-control option-input" placeholder="Option A">
+
+                        <button class="delete-option">
+
+                            <i class="bi bi-x"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="option-row">
+
+                        <input type="radio" name="correctAnswer" value="B">
+
+                        <span class="option-label">
+                            B
+                        </span>
+
+                        <input type="text" class="form-control option-input" placeholder="Option B">
+
+                        <button class="delete-option">
+
+                            <i class="bi bi-x"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="option-row">
+
+                        <input type="radio" name="correctAnswer" value="C">
+
+                        <span class="option-label">
+                            C
+                        </span>
+
+                        <input type="text" class="form-control option-input" placeholder="Option C">
+
+                        <button class="delete-option">
+
+                            <i class="bi bi-x"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="option-row">
+
+                        <input type="radio" name="correctAnswer" value="D">
+
+                        <span class="option-label">
+                            D
+                        </span>
+
+                        <input type="text" class="form-control option-input" placeholder="Option D">
+
+                        <button class="delete-option">
+
+                            <i class="bi bi-x"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILL BLANK -->
+
+                <div id="blankAnswer" class="blank-answer d-none">
+
+                    <label class="form-label">
+
+                        Correct Answer
+
+                    </label>
+
+                    <input type="text" id="blankInput" class="form-control" placeholder="Enter the correct answer">
+
+                </div>
+
+
+                <!-- MARKS -->
+
+                <div class="question-bottom">
+
+                    <div>
+
+                        <label class="form-label">
+                            Marks
+                        </label>
+
+                        <input type="number" id="marks" class="form-control marks-input" value="1" min="1">
+
+                    </div>
+
+
+                    <div class="question-actions">
+
+                        <button class="btn btn-light" id="clearQuestion">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Clear
+
+                        </button>
+
+
+                        <button class="btn add-question-btn" id="addQuestion">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Question
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+         ADDED QUESTIONS
+    ================================================== -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header-custom">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-list-check"></i>
+
+                        Added Questions
+
+                    </h3>
+
+                    <p>
+                        Review questions before publishing.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-outline-primary" id="previewQuiz">
+
+                    <i class="bi bi-eye"></i>
+
+                    Preview Quiz
+
+                </button>
+
+            </div>
+
+
+            <div id="questionsList" class="questions-list">
+
+                <div class="empty-question">
+
+                    <i class="bi bi-question-circle"></i>
+
+                    <h5>
+                        No questions added yet
+                    </h5>
+
+                    <p>
+                        Create your first question using the question builder.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+         QUIZ PAPERS
+    ================================================== -->
+
+        <section class="dashboard-card" id="quizPapers">
+
+            <div class="card-header-custom">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-file-earmark-text"></i>
+
+                        Recent Quiz Papers
+
+                    </h3>
+
+                    <p>
+                        Manage your existing quiz papers.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-outline-primary">
+                    View All
+                </button>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table quiz-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Quiz Paper
+                            </th>
+
+                            <th>
+                                Semester
+                            </th>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Questions
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <div class="quiz-name">
+
+                                    <div class="quiz-icon">
+                                        DS
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Data Structures Unit Test
+                                        </strong>
+
+                                        <small>
+                                            Created today
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                3rd Semester
+                            </td>
+
+                            <td>
+                                Data Structures
+                            </td>
+
+                            <td>
+                                20
+                            </td>
+
+                            <td>
+
+                                <span class="status-badge published">
+                                    Published
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="table-action">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+
+                                <div class="quiz-name">
+
+                                    <div class="quiz-icon blue-icon">
+                                        DB
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            DBMS Mid Semester Quiz
+                                        </strong>
+
+                                        <small>
+                                            2 days ago
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                4th Semester
+                            </td>
+
+                            <td>
+                                DBMS
+                            </td>
+
+                            <td>
+                                25
+                            </td>
+
+                            <td>
+
+                                <span class="status-badge draft">
+                                    Draft
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="table-action">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+
+                                <div class="quiz-name">
+
+                                    <div class="quiz-icon green-icon">
+                                        OS
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Operating System Quiz
+                                        </strong>
+
+                                        <small>
+                                            5 days ago
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                5th Semester
+                            </td>
+
+                            <td>
+                                Operating System
+                            </td>
+
+                            <td>
+                                15
+                            </td>
+
+                            <td>
+
+                                <span class="status-badge published">
+                                    Published
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="table-action">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+
+                © 2026 QuizAdmin Faculty Portal.
+                All rights reserved.
+
+            </p>
+
+            <div>
+
+                <a href="#">
+                    Privacy
+                </a>
+
+                <a href="#">
+                    Help
+                </a>
+
+                <a href="#">
+                    Support
+                </a>
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- =====================================================
+     PREVIEW MODAL
+===================================================== -->
+
+    <div class="modal fade" id="previewModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        <i class="bi bi-eye"></i>
+
+                        Quiz Preview
+
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body" id="previewContent">
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                    <button class="btn btn-primary" onclick="publishQuiz()">
+
+                        <i class="bi bi-cloud-arrow-up"></i>
+
+                        Publish Quiz
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>
